@@ -92,6 +92,17 @@ export function wxLogin() {
 }
 
 /**
+ * 处理 token 无效
+ */
+function handleTokenInvalid() {
+    clearUserInfo()
+    uni.showToast({ title: '登录已过期，请重新登录', icon: 'none' })
+    setTimeout(() => {
+        uni.reLaunch({ url: '/pages/login/login' })
+    }, 1500)
+}
+
+/**
  * 请求封装
  * @param {string} url - 接口路径
  * @param {object} params - 请求参数
@@ -112,9 +123,8 @@ export function request(url, params = {}, method = 'GET') {
             },
             success: (res) => {
                 if (res.statusCode === 200) {
-                    // token 过期，清除本地信息
-                    if (res.data.code === 401) {
-                        clearUserInfo()
+                    if (res.data.code === 401 || (res.data.code === 500 && res.data?.message?.includes('Token无效'))) {
+                        handleTokenInvalid()
                         return
                     }
                     resolve(res.data)

@@ -11,7 +11,8 @@ export default defineConfig({
     __API_BASE__: JSON.stringify(
       process.env.NODE_ENV === 'production'
         ? 'https://tire.shengjupay.com'
-        : 'http://localhost:8080'
+                : 'https://tire.shengjupay.com'
+        // : 'http://localhost:8080'
     ),
   },
 })
